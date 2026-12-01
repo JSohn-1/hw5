@@ -5,19 +5,17 @@
 #pragma once
 
 #include <vector>
-
 #include "mothership.h"
 
 class SeafloorSurvey
 {
 public:
-  void recordDebris(Location location);
-  int getSignalStrength(Location location) const;
+    explicit SeafloorSurvey(int robotCount = 0);
 
-  // bool hasDebris() const; // EXAMPLE
+    void recordDebris(Location location);
+    int getSignalStrength(Location location) const;
 
 private:
-  std::vector<Location> debrisLocations; // TOY APPROACH
-
-  // int discoveriesRecorded = 0; // EXAMPLE
+    int robotCount;
+    std::vector<std::vector<int>> debris;
 };
